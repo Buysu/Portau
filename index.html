@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Portau</title>
+<meta name="description" content="Jouer au Portau à deux, ou compter les points.">
+<meta name="theme-color" content="#0e3a2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Portau">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pique" viewBox="0 0 100 100"><path d="M50 4C44 22 8 38 8 62c0 14 10 22 21 22 7 0 13-3 17-9-1 9-5 16-12 21h32c-7-5-11-12-12-21 4 6 10 9 17 9 11 0 21-8 21-22C92 38 56 22 50 4z"/></symbol>
+  <symbol id="coeur" viewBox="0 0 100 100"><path d="M50 95C44 76 6 58 6 31 6 16 17 6 29 6c10 0 17 6 21 15 4-9 11-15 21-15 12 0 23 10 23 25 0 27-38 45-44 64z"/></symbol>
+  <symbol id="trefle" viewBox="0 0 100 100"><path d="M50 5a21 21 0 0 1 17 33 21 21 0 1 1-12 34c0 9 4 17 11 23H34c7-6 11-14 11-23a21 21 0 1 1-12-34A21 21 0 0 1 50 5z"/></symbol>
+  <symbol id="carreau" viewBox="0 0 100 100"><path d="M50 3c9 18 21 34 36 47-15 13-27 29-36 47-9-18-21-34-36-47C29 37 41 21 50 3z"/></symbol>
+  <symbol id="joker" viewBox="0 0 100 100"><path d="M50 4l12 31 33 2-26 21 9 33-28-18-28 18 9-33L5 37l33-2z"/></symbol>
+  <symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-muet" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-vibre" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2" fill="currentColor"/><path d="M4.5 8v8M1.5 10v4M19.5 8v8M22.5 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-fixe" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2" fill="currentColor"/><path d="M4 3l16 18" stroke="#0e3a2f" stroke-width="5"/><path d="M4 3l16 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-annuler" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-poubelle" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- Accueil -->
+  <main id="accueil" class="ecran" hidden>
+    <div class="barre"><button id="installer" class="pilule" hidden>Installer</button><span class="espace"></span><button class="rond" data-reglage="son"></button><button class="rond" data-reglage="vibration"></button></div>
+    <h1>Portau</h1>
+    <form id="formulaire" autocomplete="off" novalidate>
+      <div class="donne">
+        <label class="carte pique"><svg class="coin"><use href="#pique"/></svg><span>Joueur 1</span>
+          <input id="nom1" maxlength="14" placeholder="Nom" autocapitalize="words" spellcheck="false" enterkeyhint="next"><svg class="coin bas"><use href="#pique"/></svg></label>
+        <label class="carte coeur"><svg class="coin"><use href="#coeur"/></svg><span>Joueur 2</span>
+          <input id="nom2" maxlength="14" placeholder="Nom" autocapitalize="words" spellcheck="false" enterkeyhint="done"><svg class="coin bas"><use href="#coeur"/></svg></label>
+      </div>
+      <p id="bilan" class="bilan"></p>
+      <button type="submit" id="lancer" class="bouton laiton">Lancer la partie<small>avec un vrai jeu de cartes</small></button>
+    </form>
+    <button id="ouvrir-salon" class="bouton creme centre">Jouer sur deux téléphones<small>sans cartes, par Internet</small></button>
+    <div class="menu">
+      <button id="ouvrir-regles" class="bouton contour">Règles du Portau</button>
+      <button id="ouvrir-historique" class="bouton contour">Historique et statistiques</button>
+    </div>
+  </main>
+
+  <!-- Table : tirage puis partie -->
+  <main id="table" class="ecran" hidden>
+    <div class="barre">
+      <button id="ouvrir-feuille" class="pilule"></button>
+      <span class="espace"></span>
+      <button class="rond" data-reglage="son"></button><button class="rond" data-reglage="vibration"></button>
+    </div>
+    <p id="annonce" class="invisible" aria-live="polite"></p>
+    <section id="cartes" class="cartes">
+      <div class="carte pique" id="carte0"><svg class="coin"><use href="#pique"/></svg><span class="nom"></span><strong class="score"></strong><svg class="coin bas"><use href="#pique"/></svg></div>
+      <div class="carte coeur" id="carte1"><svg class="coin"><use href="#coeur"/></svg><span class="nom"></span><strong class="score"></strong><svg class="coin bas"><use href="#coeur"/></svg></div>
+      <div id="jeton-tour" aria-hidden="true"><span>À toi</span></div>
+    </section>
+    <section id="tirage" class="tirage" hidden>
+      <p id="tirage-texte"></p>
+      <button id="commencer" class="bouton laiton">Commencer</button>
+    </section>
+    <section id="commandes" class="commandes" hidden>
+      <div class="jetons">
+        <button class="jeton j2" data-action="pose"><b>+2</b><span>Posé</span></button>
+        <button class="jeton j4" data-action="entoure"><b>+4</b><span>Entouré</span></button>
+        <button class="jeton j7" data-action="centre"><b>+7</b><span>Centré</span></button>
+      </div>
+      <button class="bouton creme" data-action="defausse"><span>Carte défaussée</span><b>−1</b><i class="restes" aria-hidden="true"><i></i><i></i><i></i><i></i></i></button>
+      <div class="duo">
+        <button class="bouton contour" data-action="deck">Deck défaussé</button>
+        <button class="bouton contour" data-action="joker">Joker remplacé</button>
+      </div>
+      <div class="duo discret">
+        <button id="annuler" class="bouton nu"><svg><use href="#i-annuler"/></svg><span>Annuler<small></small></span></button>
+        <button id="terminer" class="bouton nu">Partie terminée</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deux téléphones : connexion et réglages de la partie -->
+  <main id="salon" class="ecran" hidden>
+    <div class="barre"><button id="salon-retour" class="pilule">Retour</button></div>
+    <h2 id="salon-titre"></h2>
+    <p id="salon-texte"></p>
+    <div id="salon-corps"></div>
+    <div id="salon-boutons"></div>
+  </main>
+
+  <!-- Deux téléphones : la partie -->
+  <main id="duel" class="ecran" hidden>
+    <div class="barre">
+      <button id="duel-quitter" class="pilule">Quitter</button><button id="duel-regles" class="pilule">Règles</button>
+      <span class="espace"></span>
+      <button class="rond" data-reglage="son"></button><button class="rond" data-reglage="vibration"></button>
+    </div>
+    <section id="lui" class="plaque"><svg><use/></svg><div><span class="nom"></span><small></small></div><div class="petite-main"></div><strong class="score"></strong></section>
+    <section id="rangee" aria-label="Plateau"></section>
+    <p id="duel-message" aria-live="polite"></p>
+    <section id="moi" class="plaque"><svg><use/></svg><div><span class="nom"></span><small></small></div><strong class="score"></strong></section>
+    <section id="ma-main" aria-label="Ta main"></section>
+    <button id="duel-jouer" class="bouton laiton"></button>
+    <div class="duo">
+      <button id="duel-defausse" class="bouton creme centre"><span>Carte défaussée <b>−1</b></span><i class="restes" aria-hidden="true"><i></i><i></i><i></i><i></i></i></button>
+      <button id="duel-deck" class="bouton contour">Deck défaussé</button>
+    </div>
+  </main>
+
+  <!-- Fin -->
+  <main id="fin" class="ecran" hidden>
+    <canvas id="pluie" aria-hidden="true"></canvas>
+    <h2 id="fin-titre"></h2>
+    <div id="fin-cartes" class="fin-cartes"></div>
+    <p id="fin-detail"></p>
+    <div class="fin-boutons">
+      <button id="fin-ok" class="bouton laiton">OK</button>
+      <div class="duo"><button id="revanche" class="bouton contour">Revanche</button><button id="fin-feuille" class="bouton contour">Feuille de partie</button></div>
+    </div>
+  </main>
+
+  <!-- Historique -->
+  <main id="historique" class="ecran" hidden>
+    <div class="barre"><button id="fermer-historique" class="pilule">Retour</button></div>
+    <div class="onglets" role="tablist"><button role="tab" data-onglet="parties">Parties</button><button role="tab" data-onglet="joueurs">Joueurs</button></div>
+    <div id="liste" class="liste"></div>
+  </main>
+</div>
+
+<template id="texte-regles"><div class="regles">
+  <h3>But du jeu</h3>
+  <p>Remplis les emplacements du plateau avec les cartes de ta main. Quand tous les emplacements sont occupés, le joueur qui a le plus de points gagne.</p>
+  <h3>Le plateau</h3>
+  <p>Il compte 13 emplacements, de gauche à droite : As, 2, 3, 4, 5, 6, 7, 8, 9, 10, Valet, Dame, Roi. Une carte se pose seulement sur l’emplacement libre de même valeur : un As va sur l’emplacement de l’As.</p>
+  <h3>Le paquet</h3>
+  <p>Il contient 56 cartes : 52 cartes ordinaires et 4 Jokers. Chaque joueur a 4 cartes en main. Après avoir posé une carte, pioche pour revenir à 4. Quand la pioche est vide, on remélange les défausses.</p>
+  <h3>Déroulement</h3>
+  <p>Une carte tirée au hasard est placée sur le plateau au début de la partie. À ton tour, pose une de tes cartes sur un emplacement libre.</p>
+  <h3>Les points</h3>
+  <p>Ils dépendent de la position de ta carte par rapport aux autres cartes du plateau.</p>
+  <dl>
+    <dt class="p2">+2</dt><dd><strong>Posé</strong> : ta carte n’est pas entre deux cartes.</dd>
+    <dt class="p4">+4</dt><dd><strong>Entouré</strong> : ta carte est entre deux cartes, à des distances inégales.</dd>
+    <dt class="p7">+7</dt><dd><strong>Centré</strong> : ta carte est entre deux cartes, à égale distance.</dd>
+  </dl>
+  <div class="plateau" role="img" aria-label="Plateau d’exemple, expliqué dans le texte qui suit"><i class="posee">A</i><i class="p4">2<b>+4</b></i><i class="p7">3<b>+7</b></i><i class="p4">4<b>+4</b></i><i class="posee">5</i><i class="p4">6<b>+4</b></i><i class="p4">7<b>+4</b></i><i class="posee">8</i><i class="p2">9<b>+2</b></i><i class="p2">10<b>+2</b></i><i class="p2">V<b>+2</b></i><i class="p2">D<b>+2</b></i><i class="p2">R<b>+2</b></i></div>
+  <p>Dans cet exemple, l’As, le 5 et le 8 sont déjà sur le plateau. Le 3 rapporte 7 points, car il est à égale distance de l’As et du 5. Le 2, le 4, le 6 et le 7 rapportent 4 points. Du 9 au Roi, chaque carte rapporte 2 points.</p>
+  <h3>Les Jokers</h3>
+  <p>Un Joker se pose sur n’importe quel emplacement libre et rapporte des points comme une autre carte.</p>
+  <p><strong>Joker remplacé</strong> : si tu as la carte qui correspond à l’emplacement occupé par un Joker, tu peux prendre ce Joker dans ta main et mettre ta carte à sa place. Tu ne gagnes aucun point et ton tour se termine, mais le Joker peut être très utile aux tours suivants.</p>
+  <h3>Défausser</h3>
+  <p><strong>Carte défaussée</strong> : pour 1 point, échange une carte de ta main contre une nouvelle. Tu peux le faire 4 fois dans toute la partie, quand tu veux, même 4 fois dans le même tour. Si la nouvelle carte est jouable, tu peux la poser tout de suite. En revanche, tu ne peux pas défausser une carte pendant le tour où tu l’as reçue.</p>
+  <p><strong>Deck défaussé</strong> : si aucune de tes cartes n’est jouable, tu peux passer ton tour pour défausser toute ta main et recevoir quatre nouvelles cartes.</p>
+  <h3>Fin de la partie</h3>
+  <p>La partie s’arrête quand tous les emplacements du plateau sont remplis. Le joueur qui a le plus de points gagne.</p>
+</div></template>
+
+<div id="tourner">Tourne le téléphone</div>
+<div id="voile" hidden><div id="feuille" role="dialog" aria-modal="true"><h2></h2><div class="corps"></div><div class="pied"></div></div></div>
+<p id="message" role="status" hidden></p>
+
+<script src="regles.js"></script>
+<script src="sons.js"></script>
+<script src="peerjs.min.js"></script>
+<script src="qrcode.js"></script>
+<script src="serveur.js"></script>
+<script src="liaison-web.js"></script>
+<script src="app.js"></script>
+<script src="duel-regles.js"></script>
+<script src="duel.js"></script>
+<script src="installation.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Ajouts de la version web */
+#app { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#feuille { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+#message { top: calc(8px + env(safe-area-inset-top)); }
+#accueil .barre { justify-content: flex-start; }
+body { -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; position: fixed; left: 0; right: 0; top: 0; bottom: 0; }
+.code { font: 800 62px/1 var(--titre); letter-spacing: .12em; text-indent: .12em; text-align: center; color: var(--creme); margin: 4px 0 14px; -webkit-user-select: text; user-select: text; }
+.qr { width: min(52vw, 30vh, 230px); margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; }
+.qr svg { display: block; width: 100%; height: auto; }
+#code-partie { height: 76px; font-size: 44px; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+#tourner { display: none; }
+@media (orientation: landscape) and (max-height: 480px) and (min-width: 500px) {
+  #tourner { display: grid; place-items: center; position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 30; background: var(--feutre); font: 800 28px/1.2 var(--titre); color: var(--creme); }
+}
+/* Safari garde sa barre d'adresse : moins de hauteur que dans l'application Android */
+@media (max-height: 740px) {
+  .menu { grid-template-columns: 1fr 1fr; }
+  .menu .bouton { font-size: 18px; }
+}
+@media (max-height: 600px) {
+  .donne .carte { height: 142px; }
+  #formulaire { margin-top: 14px; }
+  .bilan { margin: 12px 0 8px; }
+  #accueil h1 { font-size: 50px; }
+}

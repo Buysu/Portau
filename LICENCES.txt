@@ -1,0 +1,2 @@
+peerjs 1.5.5 (https://peerjs.com) : licence MIT, Copyright (c) Michelle Bu, Eric Zhang et contributeurs
+qrcode-generator 2.0.4 (https://github.com/kazuhikoarase/qrcode-generator) : licence MIT, Copyright (c) Kazuhiko Arase
